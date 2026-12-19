@@ -8,6 +8,4 @@
 4. Start the server: `python manage.py runserver`
 5. Open http://127.0.0.1:8000/
 
-Expected result in the browser:
-
-`Hello from Notes app.`
+Expected result in the browser: the main page with a list of test notes.
