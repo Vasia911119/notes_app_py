@@ -3,14 +3,41 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Notes App</title>
+    <title>Notes App — Мої нотатки</title>
 
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
-    <h1 tabindex="0">
-        Hello from Notes app.
-    </h1>
+    <main class="container">
+        <header class="header">
+            <h1>Мої нотатки</h1>
+            <p class="header__subtitle">Тестові дані з view</p>
+        </header>
+
+        <section class="notes">
+                <article class="note">
+                    <h2 class="note__title">Перша нотатка</h2>
+                    <p class="note__text">Це тестова нотатка для головної сторінки застосунку Notes App.</p>
+                    <time class="note__date" datetime="2026-12-19">
+                        19.12.2026
+                    </time>
+                </article>
+                <article class="note">
+                    <h2 class="note__title">Список покупок</h2>
+                    <p class="note__text">Молоко, хліб, кава і фрукти до вечері.</p>
+                    <time class="note__date" datetime="2026-12-18">
+                        18.12.2026
+                    </time>
+                </article>
+                <article class="note">
+                    <h2 class="note__title">Ідеї для проєкту</h2>
+                    <p class="note__text">Додати створення нотаток, редагування і видалення. Зберегти дані у базі даних.</p>
+                    <time class="note__date" datetime="2026-12-17">
+                        17.12.2026
+                    </time>
+                </article>
+        </section>
+    </main>
 </body>
 </html>
