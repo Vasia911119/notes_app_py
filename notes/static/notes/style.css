@@ -65,6 +65,12 @@ body {
     font-size: 22px;
 }
 
+.note__category {
+    margin: 0 0 8px;
+    color: #94a3b8;
+    font-size: 14px;
+}
+
 .note__text {
     margin: 0 0 12px;
     color: #cbd5e1;

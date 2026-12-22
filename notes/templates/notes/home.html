@@ -13,17 +13,20 @@
     <main class="container">
         <header class="header">
             <h1>Мої нотатки</h1>
-            <p class="header__subtitle">Тестові дані з view</p>
+            <p class="header__subtitle">Тестові дані з бази даних</p>
         </header>
 
         <section class="notes">
             {% for note in notes %}
                 <article class="note">
                     <h2 class="note__title">{{ note.title }}</h2>
-                    <p class="note__text">{{ note.content }}</p>
-                    <time class="note__date" datetime="{{ note.created_at|date:'Y-m-d' }}">
-                        {{ note.created_at|date:"d.m.Y" }}
-                    </time>
+                    <p class="note__category">Категорія: {{ note.category.title }}</p>
+                    <p class="note__text">{{ note.text }}</p>
+                    {% if note.reminder %}
+                        <time class="note__date" datetime="{{ note.reminder|date:'c' }}">
+                            Нагадування: {{ note.reminder|date:"d.m.Y H:i" }}
+                        </time>
+                    {% endif %}
                 </article>
             {% empty %}
                 <p class="empty">Нотаток поки немає.</p>

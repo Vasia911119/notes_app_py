@@ -1,36 +1,8 @@
-from datetime import date
-
 from django.shortcuts import render
 
-TEST_NOTES = [
-    {
-        "title": "Список покупок",
-        "content": "Молоко, яйця, хліб, куряче філе, сир, помідори, кава та шоколад.",
-        "created_at": date(2026, 12, 19),
-    },
-    {
-        "title": "План на вихідні",
-        "content": "Зробити генеральне прибирання, випрати речі, сходити за покупками та ввечері подивитися хороший фільм.",
-        "created_at": date(2026, 12, 18),
-    },
-    {
-        "title": "Не забути!",
-        "content": "Оплатити комунальні послуги, забрати посилку з пошти та записатися на стрижку.",
-        "created_at": date(2026, 12, 17),
-    },
-    {
-        "title": "Рецепт домашньої піци",
-        "content": "Для тіста: борошно, вода, дріжджі, сіль та оливкова олія. Начинка: томатний соус, моцарела, салямі, гриби та орегано.",
-        "created_at": date(2026, 12, 16),
-    },
-    {
-        "title": "Фільми на вечір",
-        "content": "Переглянути щось із фантастики або детективів. Приготувати попкорн, зробити чай і влаштувати затишний кіновечір.",
-        "created_at": date(2026, 12, 15),
-    },
-]
-
+from .models import Note
 
 
 def home(request):
-    return render(request, "notes/home.html", {"notes": TEST_NOTES})
+    notes = Note.objects.select_related("category").order_by("id")
+    return render(request, "notes/home.html", {"notes": notes})
